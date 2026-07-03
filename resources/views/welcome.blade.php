@@ -587,15 +587,15 @@
 
                 <div class="stats-grid">
                     <div class="stat-item">
-                        <div class="stat-number">50K+</div>
+                        <div class="stat-number">20+</div>
                         <div class="stat-label">Appointments</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">500+</div>
+                        <div class="stat-number">2+</div>
                         <div class="stat-label">Doctors</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">4.9★</div>
+                        <div class="stat-number">4.8★</div>
                         <div class="stat-label">Rating</div>
                     </div>
                 </div>
