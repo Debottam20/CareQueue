@@ -8,6 +8,7 @@ use App\Notifications\AppointmentConfirmationNotification;
 use App\Notifications\DoctorAppointmentNotification;
 use App\Notifications\DoctorAppointmentCancelledNotification;
 use App\Notifications\PatientAppointmentCancelledNotification;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class AppointmentController extends Controller
@@ -65,6 +66,14 @@ class AppointmentController extends Controller
             'appointment_time' => 'required',
             'notes' => 'nullable|string',
         ]);
+
+        $appointmentDateTime = Carbon::parse(
+            $validated['appointment_date'] . ' ' . $validated['appointment_time']
+        );
+
+        if ($appointmentDateTime->lte(now())) {
+            return back()->with('error', 'This time slot has already passed. Please choose a future time.');
+        }
 
         // Check if slot is already taken by a non-cancelled appointment
         $exists = Appointment::where('doctor_id', $validated['doctor_id'])
